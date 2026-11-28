@@ -4,6 +4,8 @@ A REST API for university event registration (events, students and registrations
 
 CampusConnect started as a LAMP course project (PHP and MySQL). This repository re-implements its back end as a Go service with the guarantees a production API needs: validated input, transactional writes that cannot overbook an event, precise error codes, structured logs and graceful shutdown.
 
+**Full write-up:** [technical report (PDF)](docs/CampusConnect_Go_API_Report.pdf), also as a [Word document](docs/CampusConnect_Go_API_Report.docx).
+
 **Highlights**
 
 - **No overbooking under load.** A registration runs in a transaction that locks the event row (`SELECT … FOR UPDATE`) before counting seats. A test fires 20 simultaneous registrations at a 5-seat event and checks that exactly 5 succeed, against both the in-memory store and a real MariaDB/MySQL database.
@@ -85,6 +87,7 @@ internal/campus/         domain types, validation, status rules, Store interface
   storetest/             behaviour suite every Store must pass
 internal/httpapi/        routes, JSON decoding, error-to-status mapping, logging and recovery middleware
 db/                      schema.sql and seed.sql
+docs/                    technical report (PDF and Word)
 ```
 
 Key decisions:
